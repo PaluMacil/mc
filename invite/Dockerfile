@@ -4,14 +4,14 @@
 # static:nonroot) cover outbound HTTPS to Mojang and Authentik; the tz database
 # is embedded in the binary (time/tzdata). Published as ghcr.io/palumacil/
 # mc-invite by CI.
-FROM golang:1.26 AS build
+FROM golang:1.27 AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/mc-invite .
 
-FROM gcr.io/distroless/static:nonroot
+FROM gcr.io/distroless/static-debian13:nonroot
 COPY --from=build /out/mc-invite /mc-invite
 EXPOSE 8080
 USER 65532:65532

@@ -3,4 +3,4 @@
 // and there is nothing to keep patched.
 module github.com/PaluMacil/mc/web
 
-go 1.26
+go 1.27

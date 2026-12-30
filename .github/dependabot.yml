@@ -1,0 +1,39 @@
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directories:
+      - "/web"
+      - "/invite"
+      - "/tools/nbtq"
+    schedule:
+      interval: weekly
+    groups:
+      go-dependencies:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - "*"
+
+  # The Dockerfile bases, and images named in the Kubernetes manifests.
+  - package-ecosystem: docker
+    directories:
+      - "/web"
+      - "/invite"
+      - "/deploy/base"
+    schedule:
+      interval: weekly
+    ignore:
+      # Our own images: bumped when a release is tagged.
+      - dependency-name: "palumacil/*"
+      # The game server's pod is hibernated, so an update cannot be tested.
+      # Bump these when it is woken.
+      - dependency-name: "itzg/*"
+      - dependency-name: "curlimages/*"
